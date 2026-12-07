@@ -1,5 +1,22 @@
 # Change Log
 
+## 0.9.2
+
+* Update dependencies.
+  * mermaid `12.3.0` to `12.4.1`
+* Resolve dependency vulnerabilities.
+  * cross-spawn `7.0.6` to `7.1.2`
+  * dompurify `3.4.17` to `3.5.1`
+  * minimatch `11.0.4` to `11.0.10`, including the private compatibility package and its upstream alias.
+  * Update the bounded-pattern regression to verify explicit rejection of excessive glob expansion.
+  * @isaacs/nonrecursive-glob-match `1.0.3` to `1.1.0`
+  * terser `5.46.0` to `5.51.4`
+  * Confirm `npm audit` reports 0 vulnerabilities.
+* Include security policy documentation.
+  * Add `SECURITY.md` with supported-version and private vulnerability-reporting guidance.
+* Package release artifact.
+  * Generate `previewseqdiag-vscode-0.9.2.vsix`
+
 ## 0.9.1
 
 * Update dependencies.

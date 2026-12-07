@@ -1,7 +1,7 @@
 # minimatch export compatibility
 
 This private development dependency forwards all matching to the audited npm
-package `minimatch@11.0.4`, installed under the alias `minimatch-core`.
+package `minimatch@11.0.10`, installed under the alias `minimatch-core`.
 
 The root override routes the ESLint and TypeScript ESLint dependency paths here.
 The CommonJS and ESM entries retain the callable default export expected by older

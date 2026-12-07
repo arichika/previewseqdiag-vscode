@@ -1,6 +1,6 @@
 {
   "name": "minimatch",
-  "version": "11.0.4",
+  "version": "11.0.10",
   "private": true,
   "description": "Development-only legacy export compatibility for patched minimatch",
   "main": "./index.cjs",
@@ -12,7 +12,7 @@
     "./package.json": "./package.json"
   },
   "dependencies": {
-    "minimatch-core": "npm:minimatch@11.0.4"
+    "minimatch-core": "npm:minimatch@11.0.10"
   },
   "engines": {
     "node": "20 || >=22"
