@@ -109,17 +109,20 @@ test('consumer-owned minimatch supports legacy calls, named exports and partial 
 
 test('complex glob preprocessing is bounded in the matcher actually used by ESLint', { timeout: 10000 }, () => {
   // Upstream security regressions for GHSA-g3hv-75wg-m249:
-  // https://github.com/isaacs/minimatch/blob/v11.0.4/test/preprocess-limits.ts
+  // https://github.com/isaacs/minimatch/blob/v11.0.10/test/preprocess-limits.ts
   // A child process makes a regression unable to hang the whole test runner.
   const result = spawnSync(process.execPath, ['-e', `
     const assert = require('node:assert/strict');
     const { createRequire } = require('node:module');
     const consumerRequire = createRequire(require.resolve('eslint'));
     const { Minimatch } = consumerRequire('minimatch');
-    const bounded = new Minimatch(Array(30).fill('**/../a/b').join('/'), {
+    const bounded = new Minimatch(Array(6).fill('**/../a/b').join('/'), {
       optimizationLevel: 2, braceExpandMax: 64,
     });
     assert.equal(bounded.set.length, 64);
+    assert.throws(() => new Minimatch(Array(30).fill('**/../a/b').join('/'), {
+      optimizationLevel: 2, braceExpandMax: 64,
+    }), { name: 'RangeError', message: /too many patterns from/ });
     const short = new Minimatch('**/../a/b/**/../c/d', { optimizationLevel: 2 });
     assert.equal(short.match('../a/b/../c/d'), true);
     assert.equal(short.match('x/a/b/y/c/d'), true);
