@@ -1,5 +1,56 @@
 # Change Log
 
+## 0.10.0
+
+* Migrate to Mermaid v13.
+  * Update mermaid from `12.4.1` to `13.0.0`.
+  * Bundle `@mermaid-js/mermaid-max` and its rendering plugins for offline previews.
+  * Support diagram-specific layouts, including ELK, and hand-drawn rendering.
+  * Support TeX math expressions and Font Awesome 6 Solid icons in SVG.
+  * Preserve the existing preview theme and background colour settings.
+  * Preserve the classic dark colour palette using `classic-dark`, the Trebuchet MS font stack and curved flowchart edges.
+  * Improve the readability of multi-line error messages in the preview.
+
+* Mermaid v13 compatibility.
+  * Diagram layouts, spacing and image dimensions may differ from previous versions.
+  * Respect margin settings defined in Mermaid diagrams and use Mermaid defaults when unspecified.
+  * Use native SVG labels and disable HTML labels. Bold, italic, line breaks and math expressions remain supported. HTML elements such as `<table>` and `<div>` are displayed as text.
+  * Use static colours to improve compatibility with standalone SVG viewers.
+  * Maintain strict security settings and the existing 500-edge limit.
+
+* Improve diagram margins and preview rendering.
+  * Add an extra 10 px margin on all four sides of every diagram by default.
+  * Add a **Disable extra margin** checkbox next to **Clipboard** to restore the original SVG bounds.
+  * Apply the margin setting consistently to previews, exported images and clipboard copies.
+  * Remember the margin setting until the preview panel is closed.
+  * Remove the legacy SVG height adjustment from Mermaid previews.
+  * Retain automatic SVG height adjustment only for MscGen previews to preserve the diagram's aspect ratio when resizing the preview panel.
+
+* Update image export features.
+  * Remove JPEG export. The previous JPEG button saved PNG data with a `.jpg` extension.
+  * Retain the following export options.
+    * **PNG** – Save a PNG image without the preview background.
+    * **PNG\*** – Save a PNG image with the preview background.
+    * **SVG** – Save the diagram as an SVG image.
+    * **Clipboard** – Copy a PNG image without the preview background.
+  * Improve toolbar tooltips.
+
+* Update dependencies and resolve vulnerabilities.
+  * Update elkjs from `0.12.1` to `0.12.0` to match the Mermaid v13 ELK plugin requirements.
+  * Retain DOMPurify `3.5.1` in the renderer bundle.
+  * Update semver from `7.7.4` to `7.8.6`.
+  * Confirm `npm audit` reports 0 vulnerabilities.
+
+* Improve regression testing.
+  * Add rendering tests for all bundled Mermaid sample diagrams.
+  * Add regression tests for rendering plugins, diagram margins, preview settings and security restrictions.
+
+* Package release artifact.
+  * Generate `previewseqdiag-vscode-0.10.0.vsix`
+
+* Prune obsolete root-level release artifacts.
+  * Remove `previewseqdiag-vscode-0.9.0.vsix` and `previewseqdiag-vscode-0.9.1.vsix`, retaining `0.9.2` for the 0.9 release line.
+
 ## 0.9.2
 
 * Update dependencies.

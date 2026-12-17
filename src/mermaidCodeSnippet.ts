@@ -5,7 +5,7 @@ import * as fs from 'fs';
 import * as Path from 'path';
 import { CodeSnippetInterface, PreviewRenderContext } from './codeSnippetInterface';
 import { Misc } from './misc';
-import { MermaidPreviewConfig, resolveMermaidImports, resolveMermaidPreviewConfig, serializeForInlineScript } from './previewLogic';
+import { MermaidPreviewConfig, mermaidRendererOptions, resolveMermaidImports, resolveMermaidPreviewConfig, serializeForInlineScript } from './previewLogic';
 
 const backgroundColorDefault = "#fafaf6";
 
@@ -61,27 +61,23 @@ export class MermaidCodeSnippet implements CodeSnippetInterface
         const jsSrc = context.webview.asWebviewUri(jsPath);
         return Misc.getFormattedHtml(
             `<script src="${jsSrc}"></script>`,
-            `<div>
-                <div id="mermaid-preview" class="mermaid psd-svg-container" style="visibility:hidden;"></div>
-                <style>.psd-svg-container svg{height:auto !important;}</style>
-            </div>
+            `<div id="mermaid-preview" class="mermaid psd-svg-container" style="visibility:hidden;"></div>
             <script>
                 const preview = document.getElementById('mermaid-preview');
-                const config = ${serializeForInlineScript(config)};
                 preview.textContent = ${serializeForInlineScript(payLoad)};
-                preview.style.backgroundColor = config.fixedBackgroundColor;
-                mermaid.initialize({
-                    startOnLoad: false,
-                    securityLevel: 'strict',
-                    theme: config.fixedStyle,
-                    layout: 'dagre',
-                    look: 'classic'
-                });
-                mermaid.run({nodes: [preview]}).catch(error => {
-                    preview.textContent = String(error);
-                }).finally(() => {
-                    preview.style.visibility = 'visible';
-                });
+                preview.style.backgroundColor = ${serializeForInlineScript(config.fixedBackgroundColor)};
+                async function renderPreview() {
+                    try {
+                        mermaid.initialize(${serializeForInlineScript(mermaidRendererOptions(config.fixedStyle))});
+                        await mermaid.run({nodes: [preview]});
+                    } catch (error) {
+                        preview.style.whiteSpace = 'pre-wrap';
+                        preview.textContent = String(error);
+                    } finally {
+                        preview.style.visibility = 'visible';
+                    }
+                }
+                renderPreview();
             </script>`,
             context.webview,
             context.document.fileName);
