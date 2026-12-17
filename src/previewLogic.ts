@@ -58,6 +58,23 @@ export function resolveMermaidPreviewConfig(
     };
 }
 
+// Mermaid 13 derives geometry from the theme. Leave layout unset so diagrams
+// can select their own engine (e.g. flowchart-elk or mindmap).
+export function mermaidRendererOptions(style: MermaidStyleName)
+{
+    return {
+        startOnLoad: false,
+        securityLevel: 'strict',
+        htmlLabels: false,
+        theme: style === 'dark' ? 'classic-dark' : style,
+        fontFamily: '"trebuchet ms", verdana, arial, sans-serif',
+        flowchart: { curve: 'basis' },
+        limits: { maxEdges: 500 },
+        // Standalone SVG viewers may not support CSS variables or relative colours.
+        output: { cssVariables: false },
+    };
+}
+
 export function resolveMscgenPreviewConfig(
     configuredStyle: string | undefined,
     configuredAlignment: string | undefined,

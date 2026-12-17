@@ -40,11 +40,12 @@ export class MscgenCodeSnippet implements CodeSnippetInterface
     {
         const jsPath = vscode.Uri.file(Path.join(context.extensionPath, 'dist', 'mscgenjs-inpage', 'mscgen-inpage.js'));
         const jsSrc = context.webview.asWebviewUri(jsPath);
+        const svgWidth = config.horizontalAlignment === 'stretch' ? 'width: 100%;' : '';
+        const svgHeight = context.document.languageId === 'mscgen' ? 'height: auto !important;' : '';
         return Misc.getFormattedHtml(
             `<script type="text/javascript">var mscgen_js_config = {};</script>
-            <script src="${jsSrc}" defer></script>`
-            + ((config.horizontalAlignment === 'stretch') ? `<style type="text/css"> svg {width:100%;} </style>` : ``)
-            ,
+            <script src="${jsSrc}" defer></script>
+            <style>.psd-svg-container svg { ${svgWidth} ${svgHeight} }</style>`,
             `<div class="psd-svg-container"><script
                     id="mscgen-source"
                     style="color:transparent;" 
@@ -53,9 +54,9 @@ export class MscgenCodeSnippet implements CodeSnippetInterface
                     data-regular-arc-text-vertical-alignment="above">
                 </script>
                 <script>
-                    document.getElementById('mscgen-source').textContent = ${serializeForInlineScript(payLoad)};
+                    const source = document.getElementById('mscgen-source');
+                    source.textContent = ${serializeForInlineScript(payLoad)};
                 </script>
-                <style>.psd-svg-container svg{height:auto !important;}</style>
             </div>
             `,
             context.webview,

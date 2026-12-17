@@ -53,22 +53,29 @@ const config = {
   ],
 };
 
-// Build from Mermaid's module entry so the shipped renderer uses the audited
-// DOMPurify and KaTeX dependencies, rather than an upstream prebuilt bundle.
+// Bundle the npm modules with the same plugins and icon packs in watch and release builds.
 /**@type {import('webpack').Configuration}*/
 const mermaidConfig = {
   name: 'mermaid',
   target: 'web',
   mode: 'none',
-  entry: 'mermaid',
+  entry: './src/mermaidRenderer.mjs',
   output: {
     path: path.resolve(__dirname, 'dist/mermaid'),
     filename: 'mermaid.min.js',
     library: { name: 'mermaid', type: 'var', export: 'default' }
   },
   optimization: { splitChunks: false, runtimeChunk: false },
-  // Keep lazy diagram loaders in the local bundle for offline webviews.
-  plugins: [new webpack.optimize.LimitChunkCountPlugin({ maxChunks: 1 })]
+  plugins: [
+    // Keep lazy diagram and plugin loaders in the local bundle for offline webviews.
+    new webpack.optimize.LimitChunkCountPlugin({ maxChunks: 1 }),
+    new copyPlugin({
+      patterns: [{
+        from: 'node_modules/@mermaid-js/mermaid-max/{LICENSE,THIRD_PARTY_NOTICES}',
+        to: '[name].txt'
+      }]
+    })
+  ]
 };
 
 module.exports = [config, mermaidConfig];
